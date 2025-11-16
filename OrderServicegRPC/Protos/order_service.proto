@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+option csharp_namespace = "OrderServicegRPC.OrderService";
+
+import "google/protobuf/timestamp.proto";
+
+package orderservice;
+
+//Los Serviciones
+service OrderService{
+	rpc GetOrder(GetOrderRequest) returns (OrderResponse);
+	//rpc GetOrders(GetOrdersRequest) returns (stream OrderResponse);
+	//rpc CreateOrder(CreateOrderRequest) returns (OrderResponse);
+	//rpc UpdateOrder(UpdateOrderRequest) returns (OrderResponse);
+	//rpc DeleteOrder(DeleteOrderRequest) returns (DeleteOrderResponse);
+}
+message GetOrderRequest{
+	int32 Id =1;
+}
+
+
+//Respuesta 
+
+message OrderResponse{
+	int32 Id = 1;
+	int32 UserId = 2;
+	google.protobuf.Timestamp  OrderDate = 3;
+	string Status= 4;
+	double TotalAmout = 5;
+	string ShippingAddress = 6;
+	repeated OrderItemsResponse Items = 7;
+	google.protobuf.Timestamp UpdateAt = 8;
+}
+
+message OrderItemsResponse{
+	int32 Id = 1;
+	int32 OrderId = 2;
+	int32 ProductId = 3;
+	string ProductName = 4;
+	int32 Quantity = 5;
+	double UnitPrice = 6;
+	double Subtotal = 7;
+}
+
+
